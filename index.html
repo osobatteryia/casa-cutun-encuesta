@@ -248,9 +248,9 @@
     });
   });
   var com=document.getElementById('comentario'), nom=document.getElementById('nombre'), con=document.getElementById('contacto'), acepta=document.getElementById('acepta');
-  com.addEventListener('input',function(){ document.getElementById('cuenta-com').textContent=com.value.length+' / 1500'; guardar(); });
-  [nom,con].forEach(function(el){ el.addEventListener('input',function(){ limpiarErrContacto(); guardar(); }); });
-  acepta.addEventListener('change',function(){ limpiarErrContacto(); guardar(); });
+  com.addEventListener('input',function(){ document.getElementById('cuenta-com').textContent=com.value.length+' / 1500'; document.getElementById('error').textContent=''; guardar(); });
+  [nom,con].forEach(function(el){ el.addEventListener('input',function(){ limpiarErrContacto(); document.getElementById('error').textContent=''; guardar(); }); });
+  acepta.addEventListener('change',function(){ limpiarErrContacto(); document.getElementById('error').textContent=''; guardar(); });
 
   // ---------- progreso ----------
   var ultimoHito=-1;
