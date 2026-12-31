@@ -229,7 +229,7 @@
     var C=window.ENCUESTA_CONFIG;
     fetch(C.supabaseUrl+'/rest/v1/'+C.tabla,{method:'POST',headers:{'apikey':C.supabaseKey,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(cuerpo)})
       .then(function(r){ if(!r.ok) return r.text().then(function(t){throw new Error(t||r.status)});
-        form.classList.add('oculto'); document.getElementById('gracias').classList.remove('oculto'); window.scrollTo(0,0); })
+        form.classList.add('oculto'); document.querySelector('.hero h1').classList.add('oculto'); document.querySelector('.hero .sub').classList.add('oculto'); document.getElementById('gracias').classList.remove('oculto'); window.scrollTo(0,0); })
       .catch(function(x){ console.error(x); err.textContent='No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo otra vez.'; })
       .finally(function(){ btn.disabled=false; btn.textContent='Enviar mi opinión'; });
   });
