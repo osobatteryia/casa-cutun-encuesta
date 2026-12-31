@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Casa Cutún · Resultados de la encuesta</title>
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+.wrap{max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--panel2);border:1px solid var(--borde);border-radius:14px;padding:14px;text-align:center}
+.kpi b{display:block;font-family:"Rye",serif;font-size:1.9rem;color:var(--oro);font-weight:400}
+.kpi span{color:var(--suave);font-size:.85rem}
+.fila-res{display:grid;grid-template-columns:minmax(120px,38%) 1fr 70px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.fila-res:first-child{border-top:0}
+.track{height:12px;background:#0f0a07;border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;background:linear-gradient(90deg,var(--cobre),var(--oro))}
+.fila-res em{font-style:normal;text-align:right;color:var(--oro-claro);font-variant-numeric:tabular-nums}
+.fila-res em small{color:var(--suave)}
+.coment{border-top:1px solid rgba(255,255,255,.06);padding:10px 0}
+.coment small{color:var(--suave)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{text-align:left;padding:7px 4px;border-top:1px solid rgba(255,255,255,.06)}
+th{color:var(--suave);font-weight:500}
+.top{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.top .btn{width:auto;flex:1;margin-top:0;padding:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img src="logo.jpg" alt="Casa Cutún" style="width:120px" width="120" height="117">
+    <h1>Resultados de la encuesta</h1>
+  </header>
+
+  <section class="card" id="login">
+    <h2>Acceso del local</h2>
+    <p class="aviso" style="margin-top:0">Escribe la clave de administración para ver las respuestas.</p>
+    <div class="campo"><input type="text" id="clave" placeholder="Clave" autocomplete="off" autocapitalize="characters"></div>
+    <button class="btn" id="entrar" type="button">Ver resultados</button>
+    <div class="error" id="error"></div>
+  </section>
+
+  <div id="panel" class="oculto">
+    <div class="top">
+      <button class="btn sec" id="recargar" type="button">Actualizar</button>
+      <button class="btn sec" id="csv" type="button">Descargar CSV (Excel)</button>
+    </div>
+    <section class="card"><h2>Resumen</h2><div class="kpis" id="kpis"></div></section>
+    <section class="card"><h2>Promedio por ítem (1 a 5 estrellas)</h2><div id="items"></div></section>
+    <section class="card"><h2>Volumen de la música</h2><div id="volumen"></div></section>
+    <section class="card"><h2>Lo que más gustó</h2><div id="destacado"></div></section>
+    <section class="card"><h2>Lo que más hay que mejorar</h2><div id="mejorar"></div></section>
+    <section class="card"><h2>Cómo supieron del bar</h2><div id="como_supo"></div></section>
+    <section class="card"><h2>Comentarios</h2><div id="comentarios"></div></section>
+    <section class="card"><h2>Contactos que aceptaron recibir novedades</h2><div id="contactos"></div></section>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var C=window.ENCUESTA_CONFIG, filas=[];
+  var ITEMS=[["tragos","Tragos y cócteles"],["cervezas","Cervezas"],["comida","Comida"],["precio","Precio y calidad"],["atencion","Amabilidad del personal"],["rapidez","Rapidez en atender"],["banda","Banda en vivo"],["mesas","Mesas y comodidad"],["ambiente","Ambiente y decoración"],["limpieza","Limpieza"],["banos","Baños"]];
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+  function fecha(s){var d=new Date(s);return d.toLocaleString('es-CL',{timeZone:'America/Santiago',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}
+
+  function cargar(){
+    var clave=document.getElementById('clave').value.trim()||sessionStorage.getItem('cc_clave')||'';
+    var err=document.getElementById('error'); err.textContent='';
+    if(!clave){err.textContent='Escribe la clave.';return;}
+    fetch(C.supabaseUrl+'/rest/v1/rpc/'+C.funcionResultados,{method:'POST',headers:{'apikey':C.supabaseKey,'Content-Type':'application/json'},body:JSON.stringify({p_clave:clave})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok) throw new Error(j&&j.message||r.status); return j;})})
+      .then(function(j){sessionStorage.setItem('cc_clave',clave); filas=j||[]; pintar();
+        document.getElementById('login').classList.add('oculto'); document.getElementById('panel').classList.remove('oculto');})
+      .catch(function(e){sessionStorage.removeItem('cc_clave'); document.getElementById('login').classList.remove('oculto'); document.getElementById('panel').classList.add('oculto');
+        err.textContent=/clave/i.test(e.message)?'Clave incorrecta.':'No se pudo cargar: '+e.message;});
+  }
+
+  function barras(id,cont,total){
+    var el=document.getElementById(id), k=Object.keys(cont).sort(function(a,b){return cont[b]-cont[a]});
+    if(!k.length){el.innerHTML='<p class="aviso">Sin respuestas todavía.</p>';return;}
+    el.innerHTML=k.map(function(x){var p=total?Math.round(cont[x]/total*100):0;
+      return '<div class="fila-res"><span>'+esc(x)+'</span><div class="track"><i style="width:'+p+'%"></i></div><em>'+cont[x]+' <small>('+p+'%)</small></em></div>'}).join('');
+  }
+  function contar(campo,mapa){var c={},n=0;filas.forEach(function(f){var v=f[campo];if(v!=null&&v!==''){v=mapa&&mapa[v]||v;c[v]=(c[v]||0)+1;n++;}});return [c,n];}
+
+  function pintar(){
+    var n=filas.length;
+    var nps=filas.filter(function(f){return f.recomendar!=null});
+    var prom=nps.filter(function(f){return f.recomendar>=9}).length, det=nps.filter(function(f){return f.recomendar<=6}).length;
+    var npsScore=nps.length?Math.round((prom-det)/nps.length*100):'–';
+    var vol=filas.filter(function(f){return f.volveria});
+    var volSi=vol.length?Math.round(vol.filter(function(f){return f.volveria==='si'}).length/vol.length*100)+'%':'–';
+    var todas=[];filas.forEach(function(f){ITEMS.forEach(function(it){if(f[it[0]]!=null)todas.push(f[it[0]])})});
+    var general=todas.length?(todas.reduce(function(a,b){return a+b},0)/todas.length).toFixed(1):'–';
+    var prim=filas.filter(function(f){return f.primera_vez===true}).length;
+    document.getElementById('kpis').innerHTML=[[n,'Respuestas'],[general,'Nota general (de 5)'],[npsScore,'NPS (−100 a 100)'],[volSi,'Volvería'],[prim,'Primera visita']]
+      .map(function(k){return '<div class="kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('');
+    document.getElementById('items').innerHTML=ITEMS.map(function(it){
+      var v=filas.map(function(f){return f[it[0]]}).filter(function(x){return x!=null});
+      var p=v.length?v.reduce(function(a,b){return a+b},0)/v.length:0;
+      return '<div class="fila-res"><span>'+it[1]+'</span><div class="track"><i style="width:'+(p/5*100)+'%"></i></div><em>'+(v.length?p.toFixed(1):'–')+' <small>('+v.length+')</small></em></div>';
+    }).join('');
+    var r;
+    r=contar('volumen',{bajo:'Muy bajo',justo:'Justo',alto:'Muy alto'});barras('volumen',r[0],r[1]);
+    r=contar('destacado');barras('destacado',r[0],r[1]);
+    r=contar('mejorar');barras('mejorar',r[0],r[1]);
+    r=contar('como_supo');barras('como_supo',r[0],r[1]);
+    var cs=filas.filter(function(f){return f.comentario});
+    document.getElementById('comentarios').innerHTML=cs.length?cs.map(function(f){return '<div class="coment">'+esc(f.comentario)+'<br><small>'+fecha(f.created_at)+(f.recomendar!=null?' · recomendaría: '+f.recomendar+'/10':'')+'</small></div>'}).join(''):'<p class="aviso">Sin comentarios todavía.</p>';
+    var ct=filas.filter(function(f){return f.acepta_contacto&&f.contacto});
+    document.getElementById('contactos').innerHTML=ct.length?'<table><tr><th>Nombre</th><th>Contacto</th><th>Fecha</th></tr>'+ct.map(function(f){return '<tr><td>'+esc(f.nombre)+'</td><td>'+esc(f.contacto)+'</td><td>'+fecha(f.created_at)+'</td></tr>'}).join('')+'</table>':'<p class="aviso">Nadie ha dejado contacto todavía.</p>';
+  }
+
+  function csv(){
+    if(!filas.length) return;
+    var cols=['created_at'].concat(ITEMS.map(function(i){return i[0]}),['volumen','recomendar','volveria','primera_vez','como_supo','destacado','mejorar','comentario','nombre','contacto','acepta_contacto']);
+    var out=[cols.join(';')].concat(filas.map(function(f){return cols.map(function(c){var v=f[c];if(v==null)return '';v=String(v).replace(/"/g,'""');return /[;"\n]/.test(v)?'"'+v+'"':v}).join(';')}));
+    var blob=new Blob(['\ufeff'+out.join('\n')],{type:'text/csv;charset=utf-8'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='casa-cutun-respuestas.csv';a.click();
+  }
+
+  document.getElementById('entrar').onclick=cargar;
+  document.getElementById('clave').addEventListener('keydown',function(e){if(e.key==='Enter')cargar()});
+  document.getElementById('recargar').onclick=cargar;
+  document.getElementById('csv').onclick=csv;
+  if(sessionStorage.getItem('cc_clave')) cargar();
+})();
+</script>
+</body>
+</html>

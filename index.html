@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa Cutún · Cuéntanos tu experiencia</title>
+<meta name="description" content="Encuesta rápida para clientes de Casa Cutún.">
+<meta name="theme-color" content="#0b0806">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Rye&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gOro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d79b"/><stop offset=".5" stop-color="#e3b25f"/><stop offset="1" stop-color="#c27a35"/></linearGradient></defs></svg>
+<div class="wrap">
+  <header class="hero">
+    <img src="logo.jpg" alt="Casa Cutún" width="250" height="243">
+    <h1>¡Gracias por venir!</h1>
+    <p class="sub">Cuéntanos cómo lo pasaste. Toma 1 minuto y nos ayuda a mejorar.</p>
+  </header>
+
+  <form id="encuesta" novalidate>
+    <div class="prog"><div class="barra"><i id="barra"></i></div><small id="progTxt">0 de 12 respondidas</small></div>
+
+    <section class="card">
+      <h2>Lo que probaste</h2>
+      <div id="g-consumo"></div>
+    </section>
+
+    <section class="card">
+      <h2>La atención</h2>
+      <div id="g-atencion"></div>
+    </section>
+
+    <section class="card">
+      <h2>El lugar y la música</h2>
+      <div id="g-lugar"></div>
+      <div class="item">
+        <div class="q"><b>Volumen de la música</b></div>
+        <div class="fila tres" data-campo="volumen">
+          <button type="button" class="opt" data-v="bajo">Muy bajo</button>
+          <button type="button" class="opt" data-v="justo">Justo</button>
+          <button type="button" class="opt" data-v="alto">Muy alto</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>En resumen</h2>
+      <div class="item">
+        <div class="q"><b>¿Qué tan probable es que nos recomiendes a un amigo?</b></div>
+        <div class="nps" id="nps"></div>
+        <div class="nps-leyenda"><span>0 · Nada</span><span>10 · Muy probable</span></div>
+      </div>
+      <div class="item">
+        <div class="q"><b>¿Volverías a Casa Cutún?</b></div>
+        <div class="fila tres" data-campo="volveria">
+          <button type="button" class="opt" data-v="si">Sí</button>
+          <button type="button" class="opt" data-v="tal_vez">Tal vez</button>
+          <button type="button" class="opt" data-v="no">No</button>
+        </div>
+      </div>
+      <div class="item">
+        <div class="q"><b>Lo que más te gustó</b></div>
+        <div class="fila" data-campo="destacado">
+          <button type="button" class="chip" data-v="Tragos">Tragos</button>
+          <button type="button" class="chip" data-v="Cervezas">Cervezas</button>
+          <button type="button" class="chip" data-v="Comida">Comida</button>
+          <button type="button" class="chip" data-v="Atención">Atención</button>
+          <button type="button" class="chip" data-v="Banda en vivo">Banda en vivo</button>
+          <button type="button" class="chip" data-v="Ambiente">Ambiente</button>
+          <button type="button" class="chip" data-v="Precios">Precios</button>
+        </div>
+      </div>
+      <div class="item">
+        <div class="q"><b>Lo que más deberíamos mejorar</b></div>
+        <div class="fila" data-campo="mejorar">
+          <button type="button" class="chip" data-v="Rapidez">Rapidez</button>
+          <button type="button" class="chip" data-v="Carta de tragos">Carta de tragos</button>
+          <button type="button" class="chip" data-v="Variedad de cervezas">Variedad de cervezas</button>
+          <button type="button" class="chip" data-v="Comida">Comida</button>
+          <button type="button" class="chip" data-v="Mesas y espacio">Mesas y espacio</button>
+          <button type="button" class="chip" data-v="Música / volumen">Música / volumen</button>
+          <button type="button" class="chip" data-v="Baños">Baños</button>
+          <button type="button" class="chip" data-v="Precios">Precios</button>
+          <button type="button" class="chip" data-v="Nada, todo bien">Nada, todo bien</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Sobre tu visita</h2>
+      <div class="item">
+        <div class="q"><b>¿Es tu primera vez acá?</b></div>
+        <div class="fila tres" data-campo="primera_vez">
+          <button type="button" class="opt" data-v="true">Sí, primera vez</button>
+          <button type="button" class="opt" data-v="false">Ya había venido</button>
+        </div>
+      </div>
+      <div class="item">
+        <div class="q"><b>¿Cómo supiste de nosotros?</b></div>
+        <div class="fila" data-campo="como_supo">
+          <button type="button" class="chip" data-v="Instagram">Instagram</button>
+          <button type="button" class="chip" data-v="TikTok">TikTok</button>
+          <button type="button" class="chip" data-v="Facebook">Facebook</button>
+          <button type="button" class="chip" data-v="Un amigo">Un amigo</button>
+          <button type="button" class="chip" data-v="Pasaba por aquí">Pasaba por aquí</button>
+          <button type="button" class="chip" data-v="Por la banda">Por la banda</button>
+          <button type="button" class="chip" data-v="Otro">Otro</button>
+        </div>
+      </div>
+      <div class="item">
+        <div class="q"><b>¿Algo más que quieras contarnos?</b><span>Opcional</span></div>
+        <textarea id="comentario" maxlength="1500" placeholder="Un trago que te encantó, una canción que pedirías, algo que te molestó…"></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>¿Quieres enterarte de eventos y promos?</h2>
+      <p class="aviso" style="margin-top:0">Opcional. Solo si quieres que Casa Cutún te avise de próximas bandas, eventos y promociones.</p>
+      <div class="campo"><input type="text" id="nombre" maxlength="80" placeholder="Tu nombre" autocomplete="name"></div>
+      <div class="campo"><input type="text" id="contacto" maxlength="120" placeholder="WhatsApp, Instagram o correo" autocomplete="email"></div>
+      <label class="check"><input type="checkbox" id="acepta"> <span>Acepto que Casa Cutún me contacte con novedades. Mis datos no se comparten con nadie y puedo pedir que los borren cuando quiera.</span></label>
+    </section>
+
+    <button class="btn" type="submit" id="enviar">Enviar mi opinión</button>
+    <div class="error" id="error"></div>
+  </form>
+
+  <div class="gracias oculto" id="gracias">
+    <h2>¡Gracias, de verdad!</h2>
+    <p class="sub">Tu opinión ya llegó al equipo de Casa Cutún. Que sigas disfrutando la noche.</p>
+    <button class="btn sec" type="button" id="otra">Responder otra encuesta</button>
+  </div>
+
+  <footer>Casa Cutún · Encuesta de experiencia</footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z"/></svg>';
+  var grupos={
+    "g-consumo":[["tragos","Tragos y cócteles",true],["cervezas","Cervezas",true],["comida","Comida",true],["precio","Precio y calidad",false]],
+    "g-atencion":[["atencion","Amabilidad del personal",false],["rapidez","Rapidez en atenderte",false]],
+    "g-lugar":[["banda","Banda en vivo",true],["mesas","Distribución y comodidad de las mesas",false],["ambiente","Ambiente y decoración",false],["limpieza","Limpieza del local",false],["banos","Baños",true]]
+  };
+  var notas=["","Malo","Regular","Bueno","Muy bueno","Excelente"];
+  var datos={};
+  var TOTAL=12; // ítems que cuentan para la barra
+
+  Object.keys(grupos).forEach(function(g){
+    var cont=document.getElementById(g);
+    grupos[g].forEach(function(it){
+      var d=document.createElement('div'); d.className='item';
+      var h='<div class="q"><b>'+it[1]+'</b><span data-nota="'+it[0]+'"></span></div><div class="estrellas" data-rating="'+it[0]+'">';
+      for(var i=1;i<=5;i++) h+='<button type="button" data-v="'+i+'" aria-label="'+i+' de 5">'+STAR+'</button>';
+      if(it[2]) h+='<button type="button" class="chip np" data-np="1">No probé</button>';
+      d.innerHTML=h+'</div>'; cont.appendChild(d);
+    });
+  });
+
+  document.querySelectorAll('[data-rating]').forEach(function(box){
+    var campo=box.getAttribute('data-rating');
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var nota=document.querySelector('[data-nota="'+campo+'"]');
+      if(b.hasAttribute('data-np')){
+        var on=!b.classList.contains('on');
+        box.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+        if(on){b.classList.add('on'); datos[campo]=null; nota.textContent='No aplica';}
+        else {delete datos[campo]; nota.textContent='';}
+      } else {
+        var v=+b.getAttribute('data-v'); datos[campo]=v;
+        box.querySelectorAll('button').forEach(function(x){
+          if(x.hasAttribute('data-np')) x.classList.remove('on');
+          else x.classList.toggle('on', +x.getAttribute('data-v')<=v);
+        });
+        nota.textContent=notas[v];
+      }
+      progreso();
+    });
+  });
+
+  var nps=document.getElementById('nps');
+  for(var n=0;n<=10;n++){var b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('data-v',n);nps.appendChild(b);}
+  nps.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    nps.querySelectorAll('button').forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+    datos.recomendar=+b.getAttribute('data-v'); progreso();
+  });
+
+  document.querySelectorAll('[data-campo]').forEach(function(f){
+    var campo=f.getAttribute('data-campo');
+    f.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return;
+      var yaOn=b.classList.contains('on');
+      f.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});
+      if(yaOn){delete datos[campo];}
+      else {b.classList.add('on'); var v=b.getAttribute('data-v'); datos[campo]= v==='true'?true: v==='false'?false: v;}
+      progreso();
+    });
+  });
+
+  function progreso(){
+    var claves=['tragos','cervezas','comida','precio','atencion','rapidez','banda','mesas','ambiente','limpieza','banos','recomendar'];
+    var c=claves.filter(function(k){return k in datos}).length;
+    document.getElementById('barra').style.width=Math.round(c/TOTAL*100)+'%';
+    document.getElementById('progTxt').textContent=c+' de '+TOTAL+' respondidas';
+  }
+
+  var form=document.getElementById('encuesta'), err=document.getElementById('error'), btn=document.getElementById('enviar');
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var cuerpo={};
+    Object.keys(datos).forEach(function(k){ if(datos[k]!==null && datos[k]!==undefined) cuerpo[k]=datos[k]; });
+    var com=document.getElementById('comentario').value.trim(); if(com) cuerpo.comentario=com;
+    var nom=document.getElementById('nombre').value.trim(), con=document.getElementById('contacto').value.trim();
+    var acepta=document.getElementById('acepta').checked;
+    if(con && !acepta){ err.textContent='Marca la casilla si quieres que te contactemos, o borra tu contacto.'; return; }
+    if(acepta && !con){ err.textContent='Déjanos tu WhatsApp, Instagram o correo para poder avisarte.'; return; }
+    if(nom) cuerpo.nombre=nom; if(con) cuerpo.contacto=con; cuerpo.acepta_contacto=acepta;
+    var respondidas=Object.keys(datos).length;
+    if(respondidas===0 && !com){ err.textContent='Califica al menos un punto antes de enviar 🙂'; return; }
+    btn.disabled=true; btn.textContent='Enviando…';
+    var C=window.ENCUESTA_CONFIG;
+    fetch(C.supabaseUrl+'/rest/v1/'+C.tabla,{method:'POST',headers:{'apikey':C.supabaseKey,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(cuerpo)})
+      .then(function(r){ if(!r.ok) return r.text().then(function(t){throw new Error(t||r.status)});
+        form.classList.add('oculto'); document.getElementById('gracias').classList.remove('oculto'); window.scrollTo(0,0); })
+      .catch(function(x){ console.error(x); err.textContent='No pudimos enviar tu respuesta. Revisa tu conexión e inténtalo otra vez.'; })
+      .finally(function(){ btn.disabled=false; btn.textContent='Enviar mi opinión'; });
+  });
+
+  document.getElementById('otra').addEventListener('click',function(){ location.reload(); });
+})();
+</script>
+</body>
+</html>
