@@ -42,9 +42,9 @@ th{color:var(--suave);font-weight:500}
   <section class="card" id="login">
     <h2>Acceso del local</h2>
     <p class="aviso" style="margin-top:0">Escribe la clave de administración para ver las respuestas.</p>
-    <div class="campo"><input type="text" id="clave" placeholder="Clave" autocomplete="off" autocapitalize="characters"></div>
+    <div class="campo"><label class="lbl" for="clave">Clave de administración</label><input type="text" id="clave" placeholder="Clave" autocomplete="off" autocapitalize="characters"></div>
     <button class="btn" id="entrar" type="button">Ver resultados</button>
-    <div class="error" id="error"></div>
+    <div class="error" id="error" role="alert" aria-live="assertive"></div>
   </section>
 
   <div id="panel" class="oculto">
